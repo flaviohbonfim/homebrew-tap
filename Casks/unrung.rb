@@ -1,6 +1,6 @@
 cask "unrung" do
-  version "0.9.1"
-  sha256 "2822397ab82c17829351073d43dc41bb9a33f39423d2849caa35cd40efe000be"
+  version "0.9.2"
+  sha256 "290b63baaacda83a9fd8f6b6e377f44bebf21605e4738748ad007dc83395c2b9"
 
   url "https://github.com/flaviohbonfim/unrung-web/releases/download/v#{version}/UNRUNG-macos-arm64.zip"
   name "UNRUNG"
@@ -8,16 +8,12 @@ cask "unrung" do
   homepage "https://flaviohbonfim.github.io/unrung-web/"
 
   depends_on arch: :arm64
-  depends_on macos: ">= :big_sur"
+  depends_on macos: :big_sur
 
   app "UNRUNG.app"
 
-  postflight do
-    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/UNRUNG.app"]
-  end
-
   caveats <<~EOS
-    Se o macOS ainda exibir aviso de segurança na primeira abertura, rode:
+    Enquanto o app nao for notarizado pela Apple, rode uma vez apos instalar:
       xattr -cr /Applications/UNRUNG.app
   EOS
 end
