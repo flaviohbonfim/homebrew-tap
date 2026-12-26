@@ -12,9 +12,12 @@ cask "unrung" do
 
   app "UNRUNG.app"
 
+  postflight do
+    system_command "/usr/bin/xattr", args: ["-cr", "#{appdir}/UNRUNG.app"]
+  end
+
   caveats <<~EOS
-    Enquanto o app nao for notarizado pela Apple, rode uma vez apos instalar:
+    Se o macOS ainda exibir aviso de segurança na primeira abertura, rode:
       xattr -cr /Applications/UNRUNG.app
-    (ou instale com: brew install --cask --no-quarantine flaviohbonfim/tap/unrung)
   EOS
 end
